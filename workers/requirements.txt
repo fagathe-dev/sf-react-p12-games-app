@@ -1,0 +1,2 @@
+# Dépendances optionnelles (les scripts fonctionnent aussi avec la bibliothèque standard Python 3.12+)
+python-dotenv>=1.0.1

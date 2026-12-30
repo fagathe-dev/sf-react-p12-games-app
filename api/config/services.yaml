@@ -1,0 +1,33 @@
+# yaml-language-server: $schema=../vendor/symfony/dependency-injection/Loader/schema/services.schema.json
+parameters:
+    # URL de la SPA (liens des e-mails)
+    ludohub.front_url: '%env(FRONT_URL)%'
+
+    # Authentification (secondes)
+    ludohub.auth.refresh_token_ttl: '%env(int:REFRESH_TOKEN_TTL)%'
+    ludohub.auth.registration_otp_ttl: 900
+    ludohub.auth.registration_otp_max_attempts: 5
+    ludohub.auth.totp_encryption_key: '%env(TOTP_ENCRYPTION_KEY)%'
+
+    # Défi quotidien partagé avec workers/
+    ludohub.daily_challenge.salt: '%env(DAILY_CHALLENGE_SALT)%'
+
+    # core-php (e-mails)
+    core_php.email.check_deliverability: '%env(bool:MAILER_CHECK_DELIVERABILITY)%'
+
+services:
+    _defaults:
+        autowire: true
+        autoconfigure: true
+
+    App\:
+        resource: '../src/'
+        exclude:
+            - '../src/Entity/'
+            - '../src/Kernel.php'
+
+when@test:
+    services:
+        # SQLite n'applique les clés étrangères (ON DELETE CASCADE / SET NULL) qu'avec PRAGMA foreign_keys
+        Doctrine\DBAL\Driver\AbstractSQLiteDriver\Middleware\EnableForeignKeys:
+            tags: [doctrine.middleware]
