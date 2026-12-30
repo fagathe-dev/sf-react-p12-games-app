@@ -25,7 +25,7 @@ class CrosswordGrid
     private string $name;
 
     /** @var list<string> */
-    #[ORM\Column(type: 'json')]
+    #[ORM\Column(name: 'grid_rows', type: 'json')]
     private array $rows;
 
     /** @var list<string> */
