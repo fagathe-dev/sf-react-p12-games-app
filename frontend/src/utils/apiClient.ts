@@ -11,7 +11,9 @@ export interface ApiResponse<T> {
   error?: string;
 }
 
-const API_BASE = '/api';
+const apiUrl = import.meta.env.VITE_API_URL;
+
+const API_BASE = `${apiUrl}/api`;
 
 export async function apiRequest<T>(
   path: string,
